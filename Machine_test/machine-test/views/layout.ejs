@@ -1,0 +1,31 @@
+<!-- views/layout.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Test - Category & Product Master</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Machine Test</div>
+            <ul class="nav-menu">
+                <li><a href="/categories">Category Master</a></li>
+                <li><a href="/products">Product Master</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <%- body %>
+    </div>
+
+    <script>
+        function confirmDelete(message) {
+            return confirm(message || 'Are you sure you want to delete this record?');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Master</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Machine Test</div>
+            <ul class="nav-menu">
+                <li><a href="/categories">Category Master</a></li>
+                <li><a href="/products">Product Master</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="page-header">
+            <h1>Product Master</h1>
+            <a href="/products/create" class="btn btn-primary">Add New Product</a>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Product ID</th>
+                    <th>Product Name</th>
+                    <th>Category Name</th>
+                    <th>Category ID</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (products.length > 0) { %>
+                    <% products.forEach(function(product) { %>
+                        <tr>
+                            <td><%= product.product_id %></td>
+                            <td><%= product.product_name %></td>
+                            <td><%= product.category_name || '-' %></td>
+                            <td><%= product.category_id %></td>
+                            <td>$<%= parseFloat(product.price).toFixed(2) %></td>
+                            <td class="actions">
+                                <a href="/products/edit/<%= product.product_id %>" class="btn btn-secondary">Edit</a>
+                                <a href="/products/delete/<%= product.product_id %>" 
+                                   class="btn btn-danger" 
+                                   onclick="return confirm('Are you sure?')">Delete</a>
+                            </td>
+                        </tr>
+                    <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="6" class="no-records">No products found. Add one to get started!</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+
+        <!-- Pagination -->
+        <% if (totalPages > 1) { %>
+            <div class="pagination">
+                <div class="pagination-info">
+                    Showing <%= ((currentPage - 1) * 10) + 1 %> to 
+                    <%= Math.min(currentPage * 10, totalRecords) %> of 
+                    <%= totalRecords %> records
+                </div>
+                
+                <div class="pagination-links">
+                    <% if (currentPage > 1) { %>
+                        <a href="?page=<%= currentPage - 1 %>" class="btn btn-secondary">Previous</a>
+                    <% } %>
+                    
+                    <% for (let i = 1; i <= totalPages; i++) { %>
+                        <% if (i === currentPage) { %>
+                            <span class="page-current"><%= i %></span>
+                        <% } else { %>
+                            <a href="?page=<%= i %>" class="btn btn-secondary"><%= i %></a>
+                        <% } %>
+                    <% } %>
+                    
+                    <% if (currentPage < totalPages) { %>
+                        <a href="?page=<%= currentPage + 1 %>" class="btn btn-secondary">Next</a>
+                    <% } %>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
